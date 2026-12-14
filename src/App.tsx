@@ -17,12 +17,12 @@ import Scene from "./sceneCreator/core/scene";
 
 function App() {
   const scenes = Object.keys(sceneList);
-  const [sceneSelection, setSceneSelection] = useState(scenes[1]);
+  const [sceneSelection, setSceneSelection] = useState(scenes[0]);
   const [currentScene, setCurrentScene] = useState<Scene<unknown>>(
-    getScene(sceneSelection)
+    getScene(sceneSelection),
   );
   const [sceneSettings, setSceneSettings] = useState<SceneSettings>(
-    currentScene.getDefaultSettings() as SceneSettings
+    currentScene.getDefaultSettings() as SceneSettings,
   );
 
   const CANVAS_WIDTH = 350;
@@ -40,7 +40,7 @@ function App() {
       p.preload = () => {
         // this loads a default texture each time this component mounts (each scene change)
         // TODO: low prio but make this better
-        defaultTexture.value = p.loadImage("/a.jpg");
+        defaultTexture.value = p.loadImage("/default.jpg");
       };
 
       p.setup = () => {
@@ -81,13 +81,13 @@ function App() {
   const handleSceneSettingUpdate = (
     path: [keyof SceneSettings, ...string[]],
     keys: string[],
-    value: unknown
+    value: unknown,
   ) => {
     const updatedSettings = updateSceneSetting(
       sceneSettings,
       path,
       keys,
-      value
+      value,
     );
     setSceneSettings(updatedSettings);
   };
@@ -105,7 +105,7 @@ function App() {
         0,
         0,
         1,
-        0
+        0,
       );
     } else {
       console.warn("error setting camera position");
@@ -129,7 +129,7 @@ function App() {
       sceneSettings,
       cameraCoordinates,
       CANVAS_HEIGHT,
-      CANVAS_WIDTH
+      CANVAS_WIDTH,
     );
   };
 

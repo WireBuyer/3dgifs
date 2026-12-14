@@ -33,7 +33,7 @@ export default class CubeScene extends Scene<CubeSceneSettings> {
   getDefaultSettings(): CubeSceneSettings {
     const axesDefault: Axes = {
       x: "off",
-      y: "off",
+      y: "rotate",
       z: "off",
     };
     const surfaceNames = ["Front", "Right", "Left", "Back", "Top", "Bottom"];
@@ -65,7 +65,7 @@ export default class CubeScene extends Scene<CubeSceneSettings> {
     AnimationSystem.applyCommonObjectAnimations(
       p,
       progress,
-      settings.objects.cube
+      settings.objects.cube,
     );
 
     this.drawCube(p, settings.objects.cube.size.value);
@@ -73,7 +73,7 @@ export default class CubeScene extends Scene<CubeSceneSettings> {
 
   drawCube(
     p: p5,
-    size: number
+    size: number,
     // textures: Record<string, p5.Image | null>
   ): void {
     // front
